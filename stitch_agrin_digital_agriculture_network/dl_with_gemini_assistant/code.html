@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>DL with Gemini AI Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#002d1c",
+                        "primary-fixed-dim": "#a5d0b9",
+                        "primary-container": "#1b4332",
+                        "inverse-primary": "#a5d0b9",
+                        "tertiary-fixed-dim": "#95d4b3",
+                        "tertiary-container": "#00452e",
+                        "on-tertiary-fixed": "#002114",
+                        "outline": "#717973",
+                        "on-background": "#151c22",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#ffdcc7",
+                        "secondary-container": "#fec6a3",
+                        "secondary-fixed-dim": "#f2bb98",
+                        "surface-bright": "#f6f9ff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface": "#f6f9ff",
+                        "on-tertiary-fixed-variant": "#0e5138",
+                        "on-primary-container": "#86af99",
+                        "primary-fixed": "#c1ecd4",
+                        "on-primary-fixed-variant": "#274e3d",
+                        "on-secondary-container": "#795035",
+                        "on-secondary-fixed-variant": "#643e24",
+                        "tertiary-fixed": "#b1f0ce",
+                        "surface-tint": "#3f6653",
+                        "inverse-surface": "#2a3138",
+                        "outline-variant": "#c1c8c2",
+                        "surface-container-high": "#e2e9f1",
+                        "secondary": "#7f5539",
+                        "surface-dim": "#d4dbe3",
+                        "surface-container": "#e8eef7",
+                        "on-surface": "#151c22",
+                        "on-tertiary-container": "#75b393",
+                        "inverse-on-surface": "#ebf1fa",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#dce3ec",
+                        "on-primary-fixed": "#002114",
+                        "surface-container-highest": "#dce3ec",
+                        "on-secondary-fixed": "#301401",
+                        "surface-container-low": "#eef4fd",
+                        "on-error-container": "#93000a",
+                        "background": "#f6f9ff",
+                        "on-secondary": "#ffffff",
+                        "primary": "#012d1d",
+                        "on-surface-variant": "#414844"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "xl": "40px",
+                        "margin-desktop": "64px",
+                        "touch-target-min": "48px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 20px); }
+        .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col pt-safe pb-safe selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface shadow-sm transition-colors duration-200">
+<div class="flex justify-between items-center px-margin-mobile h-12 w-full max-w-7xl mx-auto">
+<button aria-label="Go back" class="w-12 h-12 flex items-center justify-center text-primary active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-2xl" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary truncate px-4">DL with Gemini</h1>
+<div class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container overflow-hidden border border-outline-variant shadow-sm shrink-0">
+<img alt="Farmer Profile Avatar" class="w-full h-full object-cover" data-alt="A small circular avatar of a modern farmer wearing a casual work jacket. Bright, natural lighting typical of outdoor agricultural settings. Friendly and approachable expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDFdpJltWoir39Qd1naFviFJbnXyv5B56JWwQnXxUeubkjUXNDcLHd67gmTq75IfJQUh6vPk09sWFopuKyoBjF-ZUQvOSJ9VWLGrHrKY63X3DUhyZLKXbWrT8FDWSl4MVDErEBkRpk7qEOKi1AY3tZ6UK4WqhBAbcmbFwW7WImG95xstaS9ab4-J4RBVC2UUTg2JXJiqfW4u05dWB8rLaTlh0jBSK8ll9gVrQEN7tHx2HE5Xz14UpW"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area (Chat Canvas) -->
+<main class="flex-grow flex flex-col pt-16 pb-32 px-margin-mobile md:px-margin-desktop w-full max-w-3xl mx-auto space-y-6 overflow-y-auto">
+<!-- Gemini Greeting Bubble -->
+<div class="flex items-end gap-3 self-start max-w-[85%] mt-6 animate-fade-in-up">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center shrink-0 border border-outline-variant shadow-sm">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="temp_preferences_custom">temp_preferences_custom</span>
+</div>
+<div class="bg-surface-container px-4 py-3 rounded-2xl rounded-bl-sm shadow-sm border border-outline-variant">
+<p class="font-body-md text-body-md text-on-surface">Hello Peter! I'm Gemini, your AI agricultural assistant. How can I help you improve your farm today?</p>
+</div>
+</div>
+<!-- Suggestion Chips Grid -->
+<div class="w-full space-y-3 pt-4">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider pl-2">Suggested Actions</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<button class="flex items-center gap-3 p-4 bg-surface-container-lowest border border-outline-variant rounded-xl text-left hover:bg-surface-container-low active:scale-[0.98] transition-all shadow-sm group">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-tertiary group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Analyze my soil report</span>
+</button>
+<button class="flex items-center gap-3 p-4 bg-surface-container-lowest border border-outline-variant rounded-xl text-left hover:bg-surface-container-low active:scale-[0.98] transition-all shadow-sm group">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-tertiary group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="water_drop">water_drop</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Optimize irrigation schedule</span>
+</button>
+<button class="flex items-center gap-3 p-4 bg-surface-container-lowest border border-outline-variant rounded-xl text-left hover:bg-surface-container-low active:scale-[0.98] transition-all shadow-sm group">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-tertiary group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Predict harvest yield</span>
+</button>
+<button class="flex items-center gap-3 p-4 bg-surface-container-lowest border border-outline-variant rounded-xl text-left hover:bg-surface-container-low active:scale-[0.98] transition-all shadow-sm group">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-tertiary group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="pest_control">pest_control</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Organic pest control</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Chat Input Area (Fixed above BottomNav) -->
+<div class="fixed bottom-[80px] left-0 w-full bg-background border-t border-outline-variant/30 px-margin-mobile py-4 z-40">
+<div class="max-w-3xl mx-auto flex items-end gap-2 bg-surface-container-lowest border border-outline-variant rounded-2xl p-2 shadow-sm focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-shadow">
+<button aria-label="Use voice input" class="w-12 h-12 flex items-center justify-center text-on-surface-variant hover:text-primary active:scale-95 transition-all shrink-0 rounded-full">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</button>
+<textarea aria-label="Chat input" class="flex-grow bg-transparent border-none focus:ring-0 resize-none font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/60 py-3 max-h-32 min-h-[48px]" placeholder="Ask Gemini about your farm..." rows="1"></textarea>
+<button aria-label="Send message" class="w-12 h-12 flex items-center justify-center bg-primary text-on-primary rounded-xl hover:opacity-90 active:scale-95 transition-all shrink-0 shadow-sm">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe bg-surface-container h-20 shadow-[0px_-4px_12px_rgba(27,67,50,0.05)] md:hidden">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 active:scale-95 transition-transform w-[72px] h-[56px] group">
+<div class="w-16 h-8 flex items-center justify-center rounded-xl mb-1 group-hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-2xl" data-icon="dashboard">dashboard</span>
+</div>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 active:scale-95 transition-transform w-[72px] h-[56px] group">
+<div class="w-16 h-8 flex items-center justify-center rounded-xl mb-1 group-hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-2xl" data-icon="psychiatry">psychiatry</span>
+</div>
+<span class="font-label-sm text-label-sm">Diagnosis</span>
+</button>
+<!-- Assuming generic tool intent, no specific active tab matches "AI Assistant" directly, leaving all inactive or highlighting Dashboard as default home. Let's keep all inactive as it's a modal/utility view, or highlight Profile if it's account-based. Since it's a tool, we suppress active state unless explicitly mapping to Dashboard. We'll leave them inactive for the focused canvas mandate. -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 active:scale-95 transition-transform w-[72px] h-[56px] group">
+<div class="w-16 h-8 flex items-center justify-center rounded-xl mb-1 group-hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-2xl" data-icon="person">person</span>
+</div>
+<span class="font-label-sm text-label-sm">Profile</span>
+</button>
+</nav>
+<!-- Desktop SideNav (Hidden on Mobile) -->
+<aside class="hidden md:flex flex-col w-64 fixed left-0 top-12 h-[calc(100vh-48px)] bg-surface-container border-r border-outline-variant/20 py-6 px-4 z-40">
+<div class="space-y-2 flex-grow">
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="psychiatry">psychiatry</span>
+<span class="font-label-md text-label-md">Diagnosis</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</div>
+</aside>
+<style>
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.4s ease-out forwards;
+        }
+    </style>
+<script>
+        // Auto-resize textarea
+        const textarea = document.querySelector('textarea');
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+    </script>
+</body></html>

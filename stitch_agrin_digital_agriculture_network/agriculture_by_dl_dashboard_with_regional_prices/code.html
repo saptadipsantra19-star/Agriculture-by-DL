@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriN Farmer Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "surface-container": "#192026",
+                "error": "#ffb4ab",
+                "on-primary-fixed-variant": "#274e3d",
+                "primary-fixed": "#c1ecd5",
+                "surface-bright": "#333a41",
+                "secondary-fixed-dim": "#f2bb98",
+                "surface-container-high": "#282f35",
+                "on-secondary-fixed-variant": "#643e23",
+                "inverse-on-surface": "#2a3138",
+                "on-secondary-fixed": "#301401",
+                "tertiary-container": "#95d4b3",
+                "on-surface-variant": "#c1c8c2",
+                "sun-yellow": "#f9d423",
+                "on-secondary-container": "#dfaa88",
+                "surface-variant": "#2e363c",
+                "on-surface": "#dce3ec",
+                "primary-container": "#a5d0b9",
+                "on-primary": "#0e3727",
+                "inverse-surface": "#dce3ec",
+                "on-error-container": "#ffdad6",
+                "surface-container-lowest": "#080f15",
+                "on-secondary": "#49280f",
+                "secondary": "#f2bb98",
+                "on-error": "#690005",
+                "error-container": "#93000a",
+                "surface-tint": "#a5d0b9",
+                "outline-variant": "#414844",
+                "secondary-fixed": "#ffdcc7",
+                "on-background": "#dce3ec",
+                "on-primary-fixed": "#002114",
+                "background": "#0d141a",
+                "primary-fixed-dim": "#a5d0b9",
+                "secondary-container": "#643e23",
+                "primary": "#c0ecd4",
+                "on-tertiary-fixed": "#002114",
+                "inverse-primary": "#3f6654",
+                "on-tertiary-fixed-variant": "#0d5138",
+                "surface": "#0d141a",
+                "tertiary-fixed": "#b0f0ce",
+                "on-tertiary-container": "#1e5d43",
+                "tertiary-fixed-dim": "#95d4b3",
+                "surface-dim": "#0d141a",
+                "surface-container-highest": "#2e363c",
+                "tertiary": "#b0f1ce",
+                "surface-container-low": "#151c22",
+                "on-tertiary": "#003825",
+                "outline": "#8b938d",
+                "on-primary-container": "#335a48"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "gutter": "16px",
+                "margin-desktop": "64px",
+                "unit": "4px",
+                "touch-target": "48px",
+                "margin-mobile": "16px",
+                "lg": "24px",
+                "xs": "4px",
+                "md": "16px",
+                "xl": "40px",
+                "sm": "8px",
+                "touch-target-min": "48px",
+                "safe": "env(safe-area-inset-bottom)"
+        },
+        "fontFamily": {
+                "body-lg": [
+                        "Inter"
+                ],
+                "body-md": [
+                        "Inter"
+                ],
+                "display-lg": [
+                        "Inter"
+                ],
+                "headline-lg-mobile": [
+                        "Inter"
+                ],
+                "headline-md": [
+                        "Inter"
+                ],
+                "headline-lg": [
+                        "Inter"
+                ],
+                "label-md": [
+                        "Inter"
+                ],
+                "label-sm": [
+                        "Inter"
+                ]
+        },
+        "fontSize": {
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "display-lg": [
+                        "44px",
+                        {
+                                "lineHeight": "52px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "28px",
+                        {
+                                "lineHeight": "36px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "letterSpacing": "0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "fontWeight": "500"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<script>
+    function toggleTheme() {
+        if (document.documentElement.classList.contains('dark')) {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+        } else {
+            document.documentElement.classList.remove('light');
+            document.documentElement.classList.add('dark');
+        }
+    }
+
+    // Close dropdown menu when clicking outside
+    document.addEventListener('click', function(event) {
+        const menu = document.getElementById('top-menu');
+        const container = document.getElementById('menu-container');
+        if (menu && container && !menu.classList.contains('hidden') && !container.contains(event.target)) {
+            menu.classList.add('hidden');
+        }
+    });
+</script>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-32 pt-16 transition-colors duration-200">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-surface shadow-sm transition-colors duration-200 z-50 flex justify-between items-center px-margin-mobile h-12">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">agriculture</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">Agriculture By DL</span>
+</div>
+<div class="flex items-center gap-3 md:gap-4">
+<button class="text-on-surface hover:text-primary transition-colors flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant" onclick="toggleTheme()">
+<span class="material-symbols-outlined dark:hidden">dark_mode</span>
+<span class="material-symbols-outlined hidden dark:block">light_mode</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant flex items-center justify-center">
+<img alt="Farmer Profile Avatar" class="w-full h-full object-cover" data-alt="A close-up portrait of a proud African smallholder farmer in an open field under bright sunlight, wearing a wide-brimmed straw hat. The lighting is warm and natural, casting soft shadows, representing the dependable and nurturing brand personality of AgriN. The style is highly realistic, high-contrast, and optimistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2GLISg3EhtUSxyW1ntuA_oFNaNxRQ4isjOgfOpMrSO-lSZgVD-LwRqfk3Ex2cM2zZl2oqkhU-tmIDBBNuybwHyZ_BEarrzxF7xtsaxpVcjOR_25n5T93nKNI_bZifoiHUmgJ_dMKH_9aqhfs9VgSZne9OXJrnt6cYzHsIcxdrCFw39I3LS2fTxp8X4i5ftJ_5uRBEPUzcBrBHrpGUNWpEmyuYUriRhopngLzpNAbXRZHysOrd0jVU"/>
+</div>
+<div class="relative" id="menu-container">
+<button class="text-on-surface hover:text-primary transition-colors flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant" onclick="document.getElementById('top-menu').classList.toggle('hidden')">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<div class="hidden absolute right-0 mt-2 w-56 bg-surface-container shadow-[0px_8px_24px_rgba(27,67,50,0.12)] border border-outline-variant rounded-lg overflow-hidden z-50" id="top-menu"><div class="p-3 border-b border-outline-variant"><span class="font-label-md text-label-md text-on-surface-variant block mb-2 px-1">Market Insights</span><div class="flex flex-col gap-1"><a class="flex items-center gap-3 font-body-md text-body-md text-on-surface hover:bg-surface-container-high p-2 rounded-md transition-colors" href="#"><span class="material-symbols-outlined text-secondary text-[20px]">trending_up</span>
+<span>Crop Prices (Nakuru)</span></a><div class="flex flex-wrap gap-2 mt-2 px-1">
+<button class="bg-primary text-on-primary text-label-sm px-2 py-1 rounded-full border border-primary">Nakuru</button>
+<button class="bg-surface-container-high text-on-surface-variant text-label-sm px-2 py-1 rounded-full border border-outline-variant hover:bg-primary-container hover:text-on-primary-container transition-colors">Nairobi</button>
+<button class="bg-surface-container-high text-on-surface-variant text-label-sm px-2 py-1 rounded-full border border-outline-variant hover:bg-primary-container hover:text-on-primary-container transition-colors">Eldoret</button>
+</div></div></div>
+<div class="p-3 border-b border-outline-variant">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-2 px-1">Shop Supplies</span>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 font-body-md text-body-md text-on-surface hover:bg-surface-container-high p-2 rounded-md transition-colors" href="#">
+<span class="material-symbols-outlined text-secondary text-[20px]">shopping_cart</span>
+Flipkart
+</a>
+<a class="flex items-center gap-3 font-body-md text-body-md text-on-surface hover:bg-surface-container-high p-2 rounded-md transition-colors" href="#">
+<span class="material-symbols-outlined text-secondary text-[20px]">shopping_cart</span>
+Amazon
+</a>
+</div>
+</div>
+<div class="p-2">
+<a class="flex items-center gap-3 font-body-md text-body-md text-on-surface hover:bg-surface-container-high p-2 rounded-md transition-colors mb-1" href="#">
+<span class="material-symbols-outlined text-[20px]">login</span>
+Login
+</a>
+<a class="flex items-center gap-3 font-body-md text-body-md text-on-surface hover:bg-error-container hover:text-on-error-container p-2 rounded-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+Logout
+</a>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto mt-6 flex flex-col gap-6">
+<!-- Farmer Profile Summary -->
+<section class="flex flex-col gap-2">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary">Good Morning, Peter</h1>
+<div class="flex flex-wrap gap-2 mt-1">
+<div class="flex items-center gap-1 bg-secondary-container text-on-secondary-container px-3 py-1.5 rounded-full min-h-touch-target-min">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+<span class="font-label-md text-label-md">Nakuru, Kenya</span>
+</div>
+<div class="flex items-center gap-1 bg-secondary-container text-on-secondary-container px-3 py-1.5 rounded-full min-h-touch-target-min">
+<span class="material-symbols-outlined text-[20px]">eco</span>
+<span class="font-label-md text-label-md">Tomato</span>
+</div>
+</div>
+</section>
+<!-- Smart Advisory Section -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-[0px_4px_12px_rgba(27,67,50,0.05)] p-md flex flex-col gap-4">
+<h2 class="font-headline-md text-headline-md text-primary">Farm Advisory</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Weather Widget -->
+<div class="flex items-center gap-4 bg-surface-container-low rounded-lg p-3">
+<div class="w-12 h-12 bg-sun-yellow rounded-full flex items-center justify-center text-primary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">light_mode</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-surface">24°C</div>
+<div class="font-body-md text-body-md text-on-surface-variant">Sunny</div>
+</div>
+</div>
+<!-- Soil Health Widget -->
+<div class="flex items-center gap-4 bg-surface-container-low rounded-lg p-3">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant">Soil Health</div>
+<div class="font-body-md text-body-md text-on-surface">pH 6.5 • Med. Nitrogen</div>
+<!-- Simple Progress Bar -->
+<div class="w-full bg-surface-variant h-1 mt-1 rounded-full overflow-hidden">
+<div class="bg-tertiary w-2/3 h-full rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Regenerative Tip -->
+<div class="mt-2 bg-secondary-container border border-outline-variant rounded-lg p-3 flex gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5" style="font-variation-settings: 'FILL' 1;">tips_and_updates</span>
+<div>
+<span class="font-label-md text-label-md text-secondary block mb-1">Regenerative Tip</span>
+<p class="font-body-md text-body-md text-on-secondary-container">Current sunny conditions are ideal for mulching with crop residues to conserve soil moisture.</p>
+</div>
+</div>
+</section><section class="bg-primary-container text-on-primary-container rounded-lg p-md shadow-[0px_8px_24px_rgba(27,67,50,0.12)] flex items-center justify-between group cursor-pointer active:scale-95 transition-transform">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[28px]">auto_awesome</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-primary-container">DL with Gemini</h3>
+<p class="font-body-md text-body-md opacity-80">Ask your AI farming assistant anything</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-primary-container">chevron_right</span>
+</section>
+<!-- Crop Diagnosis Shortcut -->
+<section>
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary rounded-lg min-h-touch-target-min flex flex-col items-center justify-center py-6 gap-3 shadow-[0px_8px_24px_rgba(27,67,50,0.12)] transition-colors duration-200 active:shadow-inner relative overflow-hidden group">
+<!-- Abstract subtle pattern -->
+<div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==')]"></div>
+<span class="material-symbols-outlined text-[48px]" style="font-variation-settings: 'FILL' 1;">psychiatry</span>
+<span class="font-headline-md text-headline-md">Identify Plant Disease</span>
+<span class="font-body-md text-body-md opacity-80 font-normal">Upload a photo for instant diagnosis</span>
+</button>
+</section>
+<!-- Recent Observations / Activity List -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-[0px_4px_12px_rgba(27,67,50,0.05)] p-md flex flex-col">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-headline-md text-headline-md text-primary">Recent Diagnostics</h2>
+<button class="font-label-md text-label-md text-primary hover:underline">View All</button>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-3 py-4 border-b border-outline-variant last:border-0">
+<span class="material-symbols-outlined text-sun-yellow">warning</span>
+<div class="flex-1">
+<div class="font-label-md text-label-md text-on-surface">Tomato Early Blight</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm">2 days ago • Zone B</div>
+</div>
+</div>
+<div class="flex items-center gap-3 py-4 border-b border-outline-variant last:border-0">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<div class="flex-1">
+<div class="font-label-md text-label-md text-on-surface">Healthy Crop</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm">5 days ago • Zone A</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-margin-mobile w-[56px] h-[56px] bg-sun-yellow text-primary rounded-full shadow-[0px_8px_24px_rgba(27,67,50,0.12)] flex items-center justify-center z-40 active:shadow-inner md:hidden">
+<span class="material-symbols-outlined">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe bg-surface-container shadow-[0px_-4px_12px_rgba(27,67,50,0.05)] h-20 md:hidden"><button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1 hover:opacity-80 active:scale-95 transition-transform min-h-touch-target-min">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md mt-1">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 active:scale-95 transition-transform min-h-touch-target-min">
+<span class="material-symbols-outlined">psychiatry</span>
+<span class="font-label-md text-label-md mt-1">Diagnosis</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 active:scale-95 transition-transform min-h-touch-target-min">
+<span class="material-symbols-outlined">report_problem</span>
+<span class="font-label-md text-label-md mt-1">Problems</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 active:scale-95 transition-transform min-h-touch-target-min">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-md text-label-md mt-1">AI</span>
+</button><button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 active:scale-95 transition-transform min-h-touch-target-min">
+<span class="material-symbols-outlined">public</span>
+<span class="font-label-md text-label-md mt-1">Map</span>
+</button><button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 active:scale-95 transition-transform min-h-touch-target-min">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md mt-1">Profile</span>
+</button></nav>
+</body></html>

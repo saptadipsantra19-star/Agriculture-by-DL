@@ -1,0 +1,248 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AgriN Farmer Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#002114",
+                        "secondary-container": "#fec6a3",
+                        "surface-container-high": "#e2e9f1",
+                        "primary-fixed": "#c1ecd4",
+                        "inverse-on-surface": "#ebf1fa",
+                        "on-secondary-container": "#795035",
+                        "primary-container": "#1b4332",
+                        "on-primary-fixed": "#002114",
+                        "surface": "#f6f9ff",
+                        "outline": "#717973",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#eef4fd",
+                        "surface-bright": "#f6f9ff",
+                        "inverse-primary": "#a5d0b9",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#86af99",
+                        "tertiary-fixed-dim": "#95d4b3",
+                        "tertiary-fixed": "#b1f0ce",
+                        "surface-container-highest": "#dce3ec",
+                        "surface-tint": "#3f6653",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2a3138",
+                        "on-tertiary-fixed-variant": "#0e5138",
+                        "tertiary": "#002d1c",
+                        "primary-fixed-dim": "#a5d0b9",
+                        "secondary-fixed-dim": "#f2bb98",
+                        "tertiary-container": "#00452e",
+                        "on-surface": "#151c22",
+                        "on-tertiary-container": "#75b393",
+                        "on-secondary-fixed-variant": "#643e24",
+                        "background": "#f6f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c1c8c2",
+                        "on-background": "#151c22",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d4dbe3",
+                        "surface-container": "#e8eef7",
+                        "primary": "#012d1d",
+                        "surface-variant": "#dce3ec",
+                        "on-primary-fixed-variant": "#274e3d",
+                        "secondary-fixed": "#ffdcc7",
+                        "on-surface-variant": "#414844",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#301401",
+                        "secondary": "#7f5539"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "xl": "40px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "touch-target-min": "48px",
+                        "safe": "env(safe-area-inset-bottom)"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-32 pt-16">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-surface dark:bg-surface-dim shadow-sm transition-colors duration-200 z-50 flex justify-between items-center px-margin-mobile h-12">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" style="font-variation-settings: 'FILL' 1;">agriculture</span>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Agriculture By DL</span>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant flex items-center justify-center">
+<img alt="Farmer Profile Avatar" class="w-full h-full object-cover" data-alt="A close-up portrait of a proud African smallholder farmer in an open field under bright sunlight, wearing a wide-brimmed straw hat. The lighting is warm and natural, casting soft shadows, representing the dependable and nurturing brand personality of AgriN. The style is highly realistic, high-contrast, and optimistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2GLISg3EhtUSxyW1ntuA_oFNaNxRQ4isjOgfOpMrSO-lSZgVD-LwRqfk3Ex2cM2zZl2oqkhU-tmIDBBNuybwHyZ_BEarrzxF7xtsaxpVcjOR_25n5T93nKNI_bZifoiHUmgJ_dMKH_9aqhfs9VgSZne9OXJrnt6cYzHsIcxdrCFw39I3LS2fTxp8X4i5ftJ_5uRBEPUzcBrBHrpGUNWpEmyuYUriRhopngLzpNAbXRZHysOrd0jVU">
+</div>
+</header>
+<main class="px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto mt-6 flex flex-col gap-6">
+<!-- Farmer Profile Summary -->
+<section class="flex flex-col gap-2">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary">Good Morning, Peter</h1>
+<div class="flex flex-wrap gap-2 mt-1">
+<div class="flex items-center gap-1 bg-[#F0EAD6] text-on-surface px-3 py-1.5 rounded-full min-h-touch-target-min">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+<span class="font-label-md text-label-md">Nakuru, Kenya</span>
+</div>
+<div class="flex items-center gap-1 bg-[#F0EAD6] text-on-surface px-3 py-1.5 rounded-full min-h-touch-target-min">
+<span class="material-symbols-outlined text-[20px]">eco</span>
+<span class="font-label-md text-label-md">Tomato</span>
+</div>
+</div>
+</section>
+<!-- Smart Advisory Section -->
+<section class="bg-surface-container-lowest border border-[#E9ECEF] rounded-lg shadow-[0px_4px_12px_rgba(27,67,50,0.05)] p-md flex flex-col gap-4">
+<h2 class="font-headline-md text-headline-md text-primary">Farm Advisory</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Weather Widget -->
+<div class="flex items-center gap-4 bg-surface-container-low rounded-lg p-3">
+<div class="w-12 h-12 bg-[#FFD700] rounded-full flex items-center justify-center text-primary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">light_mode</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md">24°C</div>
+<div class="font-body-md text-body-md text-on-surface-variant">Sunny</div>
+</div>
+</div>
+<!-- Soil Health Widget -->
+<div class="flex items-center gap-4 bg-surface-container-low rounded-lg p-3">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant">Soil Health</div>
+<div class="font-body-md text-body-md">pH 6.5 • Med. Nitrogen</div>
+<!-- Simple Progress Bar -->
+<div class="w-full bg-surface-variant h-1 mt-1 rounded-full overflow-hidden">
+<div class="bg-[#4CAF50] w-2/3 h-full rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Regenerative Tip -->
+<div class="mt-2 bg-[#F0EAD6] border border-[#DEE2E6] rounded-lg p-3 flex gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5" style="font-variation-settings: 'FILL' 1;">tips_and_updates</span>
+<div>
+<span class="font-label-md text-label-md text-secondary block mb-1">Regenerative Tip</span>
+<p class="font-body-md text-body-md text-on-surface">Current sunny conditions are ideal for mulching with crop residues to conserve soil moisture.</p>
+</div>
+</div>
+</section><section class="bg-primary-container text-on-primary-container rounded-lg p-md shadow-[0px_8px_24px_rgba(27,67,50,0.12)] flex items-center justify-between group cursor-pointer active:scale-95 transition-transform">
+  <div class="flex items-center gap-4">
+    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-on-primary">
+      <span class="material-symbols-outlined text-[28px]">auto_awesome</span>
+    </div>
+    <div>
+      <h3 class="font-headline-md text-headline-md text-white">DL with Gemini</h3>
+      <p class="font-body-md text-body-md opacity-80">Ask your AI farming assistant anything</p>
+    </div>
+  </div>
+  <span class="material-symbols-outlined text-white">chevron_right</span>
+</section>
+<!-- Crop Diagnosis Shortcut -->
+<section>
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary rounded-lg min-h-touch-target-min flex flex-col items-center justify-center py-6 gap-3 shadow-[0px_8px_24px_rgba(27,67,50,0.12)] transition-colors duration-200 active:shadow-inner relative overflow-hidden group">
+<!-- Abstract subtle pattern -->
+<div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==')]"></div>
+<span class="material-symbols-outlined text-[48px]" style="font-variation-settings: 'FILL' 1;">psychiatry</span>
+<span class="font-headline-md text-headline-md">Identify Plant Disease</span>
+<span class="font-body-md text-body-md opacity-80 font-normal">Upload a photo for instant diagnosis</span>
+</button>
+</section>
+<!-- Recent Observations / Activity List -->
+<section class="bg-surface-container-lowest border border-[#E9ECEF] rounded-lg shadow-[0px_4px_12px_rgba(27,67,50,0.05)] p-md flex flex-col">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-headline-md text-headline-md text-primary">Recent Diagnostics</h2>
+<button class="font-label-md text-label-md text-primary hover:underline">View All</button>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-3 py-4 border-b border-[#DEE2E6] last:border-0">
+<span class="material-symbols-outlined text-[#FFD700]">warning</span>
+<div class="flex-1">
+<div class="font-label-md text-label-md">Tomato Early Blight</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm">2 days ago • Zone B</div>
+</div>
+</div>
+<div class="flex items-center gap-3 py-4 border-b border-[#DEE2E6] last:border-0">
+<span class="material-symbols-outlined text-[#4CAF50]">check_circle</span>
+<div class="flex-1">
+<div class="font-label-md text-label-md">Healthy Crop</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm">5 days ago • Zone A</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-margin-mobile w-[56px] h-[56px] bg-[#FFD700] text-primary rounded-full shadow-[0px_8px_24px_rgba(27,67,50,0.12)] flex items-center justify-center z-40 active:shadow-inner md:hidden">
+<span class="material-symbols-outlined">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe bg-surface-container dark:bg-surface-container-low shadow-[0px_-4px_12px_rgba(27,67,50,0.05)] h-20 md:hidden"><button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container dark:bg-primary-fixed dark:text-on-primary-fixed rounded-xl px-4 py-1 hover:opacity-80 active:scale-95 transition-transform min-h-touch-target-min">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md mt-1">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:opacity-80 active:scale-95 transition-transform min-h-touch-target-min">
+<span class="material-symbols-outlined">psychiatry</span>
+<span class="font-label-md text-label-md mt-1">Diagnosis</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:opacity-80 active:scale-95 transition-transform min-h-touch-target-min">
+<span class="material-symbols-outlined">report_problem</span>
+<span class="font-label-md text-label-md mt-1">Problems</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:opacity-80 active:scale-95 transition-transform min-h-touch-target-min">
+  <span class="material-symbols-outlined">auto_awesome</span>
+  <span class="font-label-md text-label-md mt-1">AI</span>
+</button><button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:opacity-80 active:scale-95 transition-transform min-h-touch-target-min">
+<span class="material-symbols-outlined">public</span>
+<span class="font-label-md text-label-md mt-1">Map</span>
+</button><button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:opacity-80 active:scale-95 transition-transform min-h-touch-target-min">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md mt-1">Profile</span>
+</button></nav>
+
+
+</body></html>

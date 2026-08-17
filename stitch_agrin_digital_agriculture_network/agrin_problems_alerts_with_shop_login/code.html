@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriN - Alerts &amp; Risks</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#002114",
+                        "tertiary": "#002d1c",
+                        "surface-container-highest": "#dce3ec",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#b1f0ce",
+                        "secondary-container": "#fec6a3",
+                        "background": "#f6f9ff",
+                        "inverse-surface": "#2a3138",
+                        "surface-container": "#e8eef7",
+                        "on-surface-variant": "#414844",
+                        "inverse-primary": "#a5d0b9",
+                        "surface-container-high": "#e2e9f1",
+                        "outline-variant": "#c1c8c2",
+                        "on-secondary-fixed": "#301401",
+                        "on-primary-fixed-variant": "#274e3d",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f6f9ff",
+                        "on-tertiary-fixed-variant": "#0e5138",
+                        "tertiary-fixed-dim": "#95d4b3",
+                        "primary-container": "#1b4332",
+                        "on-tertiary-fixed": "#002114",
+                        "inverse-on-surface": "#ebf1fa",
+                        "surface-tint": "#3f6653",
+                        "on-secondary-fixed-variant": "#643e24",
+                        "on-secondary-container": "#795035",
+                        "primary-fixed": "#c1ecd4",
+                        "on-surface": "#151c22",
+                        "surface": "#f6f9ff",
+                        "tertiary-container": "#00452e",
+                        "secondary": "#7f5539",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#75b393",
+                        "surface-container-low": "#eef4fd",
+                        "outline": "#717973",
+                        "on-primary-container": "#86af99",
+                        "surface-dim": "#d4dbe3",
+                        "secondary-fixed-dim": "#f2bb98",
+                        "primary": "#012d1d",
+                        "on-background": "#151c22",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#a5d0b9",
+                        "surface-variant": "#dce3ec",
+                        "secondary-fixed": "#ffdcc7",
+                        
+                        "dark-background": "#0d141a",
+                        "dark-on-background": "#dce3ec",
+                        "dark-surface": "#0d141a",
+                        "dark-surface-dim": "#0d141a",
+                        "dark-on-surface": "#dce3ec",
+                        "dark-primary-fixed": "#c1ecd5",
+                        "dark-error-container": "#93000a",
+                        "dark-error": "#ffb4ab",
+                        "dark-on-error-container": "#ffdad6",
+                        "dark-on-surface-variant": "#c1c8c2",
+                        "dark-surface-container-lowest": "#080f15",
+                        "dark-outline-variant": "#414844",
+                        "dark-secondary": "#f2bb98",
+                        "dark-surface-container-highest": "#2e363c",
+                        "dark-primary-container": "#a5d0b9",
+                        "dark-surface-container-high": "#282f35",
+                        "dark-on-secondary-fixed": "#301401",
+                        "dark-outline": "#8b938d",
+                        "dark-surface-container": "#192026",
+                        "dark-surface-container-low": "#151c22"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "40px",
+                        "margin-desktop": "64px",
+                        "touch-target-min": "48px",
+                        "margin-mobile": "16px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "unit": "4px",
+                        "sm": "8px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "display-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="bg-background dark:bg-dark-background text-on-background dark:text-dark-on-background pb-32 md:pb-8 transition-colors duration-200">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-dark-surface-dim shadow-sm flex justify-between items-center px-margin-mobile h-12 w-full z-50 fixed top-0 w-full transition-colors duration-200">
+<div class="flex items-center gap-2 text-primary dark:text-dark-primary-fixed font-headline-md text-headline-md"><span class="material-symbols-outlined">agriculture</span>
+<span class="font-bold">Agriculture By DL</span></div>
+<div class="flex items-center gap-3">
+<button class="p-1 rounded-full hover:bg-surface-variant dark:hover:bg-dark-surface-container-highest text-on-surface dark:text-dark-on-surface flex items-center justify-center transition-colors" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-outlined block dark:hidden">dark_mode</span>
+<span class="material-symbols-outlined hidden dark:block">light_mode</span>
+</button>
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A small, circular avatar portrait of a modern smallholder farmer. The farmer wears a simple, practical earth-toned shirt and a worn canvas hat, smiling gently in soft outdoor lighting. The image uses a clean, bright, light-mode aesthetic with high contrast and sharp focus. The background is a slightly blurred, lush green field to emphasize the agricultural setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCsWdRClSHnn3SQCz-C6yBd7nb1Zui1hjXv-V9bGvP4fR9NYA6tSNJ8z4xZeMR8503pDFzWu6ic8CA86xVBB9M-SFElxlIb9yFvog3oMCsp2xZ28GA_MAJRWp4PTgtWKIAyQokff-171vEYF1GJvy4ICLI9fOCmjnKIgy7YSqGGeMEFM3kpSsE_MSVJazTeCA5b0oKo_5ZfjLzG4d6egYY1xpjT_H8iIp39e1NEttCyBPcR3Mpn4vt"/>
+<div class="relative">
+<button class="p-1 rounded-full hover:bg-surface-variant dark:hover:bg-dark-surface-container-highest text-on-surface dark:text-dark-on-surface flex items-center justify-center transition-colors" onclick="document.getElementById('overflow-menu').classList.toggle('hidden')">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<!-- Dropdown Menu -->
+<div class="hidden absolute right-0 mt-2 w-48 bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant rounded-lg shadow-lg z-50 overflow-hidden transition-colors duration-200" id="overflow-menu">
+<div class="px-4 py-2 font-label-md text-label-md text-on-surface-variant dark:text-dark-on-surface-variant border-b border-surface-container-high dark:border-dark-surface-container-high bg-surface-container-low dark:bg-dark-surface-container-low">
+            Shop Supplies
+        </div>
+<a class="block px-4 py-3 text-sm font-body-md text-on-surface dark:text-dark-on-surface hover:bg-surface-container dark:hover:bg-dark-surface-container transition-colors flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span> Flipkart
+        </a>
+<a class="block px-4 py-3 text-sm font-body-md text-on-surface dark:text-dark-on-surface hover:bg-surface-container dark:hover:bg-dark-surface-container transition-colors flex items-center gap-2 border-b border-surface-container-high dark:border-dark-surface-container-high" href="#">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span> Amazon
+        </a>
+<a class="block px-4 py-3 text-sm font-body-md text-on-surface dark:text-dark-on-surface hover:bg-surface-container dark:hover:bg-dark-surface-container transition-colors flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[20px]">login</span> Login
+        </a>
+<a class="block px-4 py-3 text-sm font-body-md text-error dark:text-dark-error hover:bg-surface-container dark:hover:bg-dark-surface-container transition-colors flex items-center gap-2 border-t border-surface-container-high dark:border-dark-surface-container-high" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span> Logout
+        </a>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="mt-[64px] px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto grid grid-cols-4 md:grid-cols-12 gap-gutter">
+<!-- Header -->
+<div class="col-span-4 md:col-span-12 mb-lg mt-md">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface dark:text-dark-on-surface transition-colors duration-200">Alerts &amp; Risks</h1>
+</div>
+<!-- High Priority Alert Card -->
+<div class="col-span-4 md:col-span-12 mb-lg">
+<div class="bg-error-container dark:bg-dark-error-container border border-error dark:border-dark-error rounded-xl p-md flex items-start gap-md shadow-[0px_8px_24px_rgba(27,67,50,0.12)] transition-colors duration-200">
+<span class="material-symbols-outlined text-error dark:text-dark-error text-[32px] icon-fill">warning</span>
+<div class="flex-1">
+<h2 class="font-headline-md text-headline-md text-on-error-container dark:text-dark-on-error-container mb-xs transition-colors duration-200">Thunderstorm Alert</h2>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-dark-on-surface-variant mb-sm transition-colors duration-200">Severe thunderstorm expected in 45 minutes. High winds and heavy rainfall likely.</p>
+<div class="bg-surface-container-lowest dark:bg-dark-surface-container-lowest rounded-lg p-sm border border-outline-variant dark:border-dark-outline-variant flex items-center gap-sm transition-colors duration-200">
+<span class="material-symbols-outlined text-secondary dark:text-dark-secondary text-[20px]">security</span>
+<span class="font-label-md text-label-md text-secondary dark:text-dark-secondary">Suggested Action: Cover young seedlings immediately.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Weather Climate Section (Bento Grid) -->
+<div class="col-span-4 md:col-span-12 mb-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface dark:text-dark-on-surface mb-md transition-colors duration-200">Weather Climate</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-sm">
+<!-- Humidity -->
+<div class="bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-surface-container-highest dark:border-dark-surface-container-highest rounded-lg p-md shadow-[0px_4px_12px_rgba(27,67,50,0.05)] flex flex-col justify-between min-h-[120px] transition-colors duration-200">
+<span class="material-symbols-outlined text-primary-container dark:text-dark-primary-container text-[28px]">humidity_percentage</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-200">Humidity</p>
+<p class="font-headline-md text-headline-md text-on-surface dark:text-dark-on-surface transition-colors duration-200">82%</p>
+</div>
+</div>
+<!-- Wind Speed -->
+<div class="bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-surface-container-highest dark:border-dark-surface-container-highest rounded-lg p-md shadow-[0px_4px_12px_rgba(27,67,50,0.05)] flex flex-col justify-between min-h-[120px] transition-colors duration-200">
+<span class="material-symbols-outlined text-primary-container dark:text-dark-primary-container text-[28px]">air</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-200">Wind Speed</p>
+<p class="font-headline-md text-headline-md text-on-surface dark:text-dark-on-surface transition-colors duration-200">24 km/h</p>
+</div>
+</div>
+<!-- UV Index -->
+<div class="bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-surface-container-highest dark:border-dark-surface-container-highest rounded-lg p-md shadow-[0px_4px_12px_rgba(27,67,50,0.05)] flex flex-col justify-between min-h-[120px] transition-colors duration-200">
+<span class="material-symbols-outlined text-secondary dark:text-dark-secondary text-[28px]">light_mode</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-200">UV Index</p>
+<p class="font-headline-md text-headline-md text-on-surface dark:text-dark-on-surface transition-colors duration-200">Moderate (5)</p>
+</div>
+</div>
+<!-- Temp -->
+<div class="bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-surface-container-highest dark:border-dark-surface-container-highest rounded-lg p-md shadow-[0px_4px_12px_rgba(27,67,50,0.05)] flex flex-col justify-between min-h-[120px] transition-colors duration-200">
+<span class="material-symbols-outlined text-error dark:text-dark-error text-[28px]">thermostat</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-200">Temperature</p>
+<p class="font-headline-md text-headline-md text-on-surface dark:text-dark-on-surface transition-colors duration-200">28°C</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Crop Risk Alerts -->
+<div class="col-span-4 md:col-span-6 mb-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface dark:text-dark-on-surface mb-md transition-colors duration-200">Crop Risk Alerts</h3>
+<div class="bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-surface-container-highest dark:border-dark-surface-container-highest rounded-lg p-md shadow-[0px_4px_12px_rgba(27,67,50,0.05)] flex flex-col gap-md transition-colors duration-200">
+<div class="flex items-center gap-md pb-md border-b border-surface-container-high dark:border-dark-surface-container-high transition-colors duration-200">
+<div class="w-12 h-12 rounded-full bg-[#f2bb98] dark:bg-[#f2bb98] flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-fixed dark:text-dark-on-secondary-fixed">bug_report</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-label-md text-on-surface dark:text-dark-on-surface transition-colors duration-200">High Pest Risk (Aphids)</h4>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-200">High humidity levels increase aphid proliferation.</p>
+</div>
+<button class="bg-secondary dark:bg-dark-secondary text-on-secondary dark:text-dark-on-secondary-fixed px-4 py-2 rounded-lg font-label-md text-label-md hover:opacity-90 active:shadow-inner min-h-[48px] transition-colors duration-200">Details</button>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-surface-container-high dark:bg-dark-surface-container-high flex items-center justify-center transition-colors duration-200">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-dark-on-surface-variant">ac_unit</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-label-md text-on-surface dark:text-dark-on-surface transition-colors duration-200">Low Frost Risk</h4>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-200">Temperatures remain above critical thresholds.</p>
+</div>
+<button class="border border-outline dark:border-dark-outline text-on-surface dark:text-dark-on-surface px-4 py-2 rounded-lg font-label-md text-label-md hover:bg-surface-container-lowest dark:hover:bg-dark-surface-container-highest active:shadow-inner min-h-[48px] transition-colors duration-200">Details</button>
+</div>
+</div>
+</div>
+<!-- Recent Alerts History -->
+<div class="col-span-4 md:col-span-6 mb-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface dark:text-dark-on-surface mb-md transition-colors duration-200">Recent Alerts</h3>
+<div class="bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-surface-container-highest dark:border-dark-surface-container-highest rounded-lg p-md shadow-[0px_4px_12px_rgba(27,67,50,0.05)] transition-colors duration-200">
+<ul class="flex flex-col">
+<li class="flex items-start gap-sm py-sm border-b border-surface-container-high dark:border-dark-surface-container-high transition-colors duration-200">
+<span class="material-symbols-outlined text-primary-container dark:text-dark-primary-container mt-1">water_drop</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface dark:text-dark-on-surface transition-colors duration-200">Heavy Rainfall Warning</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-200">Yesterday, 14:30</p>
+</div>
+</li>
+<li class="flex items-start gap-sm py-sm border-b border-surface-container-high dark:border-dark-surface-container-high transition-colors duration-200">
+<span class="material-symbols-outlined text-secondary dark:text-dark-secondary mt-1">wind_power</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface dark:text-dark-on-surface transition-colors duration-200">High Wind Advisory</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-200">Oct 24, 09:15</p>
+</div>
+</li>
+<li class="flex items-start gap-sm py-sm">
+<span class="material-symbols-outlined text-error dark:text-dark-error mt-1">thermostat</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface dark:text-dark-on-surface transition-colors duration-200">Extreme Heat Warning</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-200">Oct 20, 11:00</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden bg-surface-container dark:bg-dark-surface-container-low shadow-[0px_-4px_12px_rgba(27,67,50,0.05)] fixed bottom-0 w-full h-20 fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe transition-transform transition-colors duration-200"><a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-dark-on-surface-variant hover:opacity-80 active:scale-95 transition-transform min-w-[48px] min-h-[48px]" href="#">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container dark:bg-dark-primary-fixed dark:text-dark-on-primary-fixed rounded-xl px-4 py-1 hover:opacity-80 active:scale-95 transition-transform min-w-[48px] min-h-[48px] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mb-1 icon-fill">warning</span>
+<span class="font-label-md text-label-md">Problems</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-dark-on-surface-variant hover:opacity-80 active:scale-95 transition-transform min-w-[48px] min-h-[48px]" href="#">
+<span class="material-symbols-outlined mb-1">map</span>
+<span class="font-label-md text-label-md">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-dark-on-surface-variant hover:opacity-80 active:scale-95 transition-transform min-w-[48px] min-h-[48px]" href="#">
+<span class="material-symbols-outlined mb-1">psychiatry</span>
+<span class="font-label-md text-label-md">Diagnosis</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-dark-on-surface-variant hover:opacity-80 active:scale-95 transition-transform min-w-[48px] min-h-[48px]" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a></nav>
+</body></html>

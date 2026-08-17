@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>AgriN - Global Weather Map</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "surface-container": "#192026",
+                "error": "#ffb4ab",
+                "on-primary-fixed-variant": "#274e3d",
+                "primary-fixed": "#c1ecd5",
+                "surface-bright": "#333a41",
+                "secondary-fixed-dim": "#f2bb98",
+                "surface-container-high": "#282f35",
+                "on-secondary-fixed-variant": "#643e23",
+                "inverse-on-surface": "#2a3138",
+                "on-secondary-fixed": "#301401",
+                "tertiary-container": "#95d4b3",
+                "on-surface-variant": "#c1c8c2",
+                "sun-yellow": "#f9d423",
+                "on-secondary-container": "#dfaa88",
+                "surface-variant": "#2e363c",
+                "on-surface": "#dce3ec",
+                "primary-container": "#a5d0b9",
+                "on-primary": "#0e3727",
+                "inverse-surface": "#dce3ec",
+                "on-error-container": "#ffdad6",
+                "surface-container-lowest": "#080f15",
+                "on-secondary": "#49280f",
+                "secondary": "#f2bb98",
+                "on-error": "#690005",
+                "error-container": "#93000a",
+                "surface-tint": "#a5d0b9",
+                "outline-variant": "#414844",
+                "secondary-fixed": "#ffdcc7",
+                "on-background": "#dce3ec",
+                "on-primary-fixed": "#002114",
+                "background": "#0d141a",
+                "primary-fixed-dim": "#a5d0b9",
+                "secondary-container": "#643e23",
+                "primary": "#c0ecd4",
+                "on-tertiary-fixed": "#002114",
+                "inverse-primary": "#3f6654",
+                "on-tertiary-fixed-variant": "#0d5138",
+                "surface": "#0d141a",
+                "tertiary-fixed": "#b0f0ce",
+                "on-tertiary-container": "#1e5d43",
+                "tertiary-fixed-dim": "#95d4b3",
+                "surface-dim": "#0d141a",
+                "surface-container-highest": "#2e363c",
+                "tertiary": "#b0f1ce",
+                "surface-container-low": "#151c22",
+                "on-tertiary": "#003825",
+                "outline": "#8b938d",
+                "on-primary-container": "#335a48"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "gutter": "16px",
+                "margin-desktop": "64px",
+                "unit": "4px",
+                "touch-target": "48px",
+                "margin-mobile": "16px",
+                "sm": "8px",
+                "lg": "24px"
+        },
+        "fontFamily": {
+                "body-lg": [
+                        "Inter"
+                ],
+                "body-md": [
+                        "Inter"
+                ],
+                "display-lg": [
+                        "Inter"
+                ],
+                "headline-lg-mobile": [
+                        "Inter"
+                ],
+                "headline-md": [
+                        "Inter"
+                ],
+                "headline-lg": [
+                        "Inter"
+                ],
+                "label-md": [
+                        "Inter"
+                ],
+                "label-sm": [
+                        "Inter"
+                ]
+        },
+        "fontSize": {
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "display-lg": [
+                        "44px",
+                        {
+                                "lineHeight": "52px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "28px",
+                        {
+                                "lineHeight": "36px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "letterSpacing": "0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "fontWeight": "500"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        .map-container {
+            background: linear-gradient(to bottom, #dce3ec 0%, #eef4fd 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Subtle grid pattern for the map background */
+        .map-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(113, 121, 115, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(113, 121, 115, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+        }
+        
+        .dark .map-container {
+            background: linear-gradient(to bottom, #192026 0%, #0d141a 100%);
+        }
+        
+        .dark .map-container::before {
+             background-image: 
+                linear-gradient(rgba(139, 147, 141, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 147, 141, 0.1) 1px, transparent 1px);
+        }
+
+        .weather-pin {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Hide scrollbar for layer horizontal scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+<script>
+    function toggleTheme() {
+        document.documentElement.classList.toggle('dark');
+        const icon = document.getElementById('theme-icon');
+        if (document.documentElement.classList.contains('dark')) {
+            icon.textContent = 'light_mode';
+        } else {
+            icon.textContent = 'dark_mode';
+        }
+    }
+</script>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col pt-12 pb-20">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-surface dark:bg-surface-dim shadow-sm flex justify-between items-center px-margin-mobile h-12 z-50 transition-colors duration-200">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="agriculture">agriculture</span>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Agriculture By DL</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center w-8 h-8 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors" onclick="toggleTheme()">
+<span class="material-symbols-outlined text-on-surface dark:text-on-surface-variant" data-icon="dark_mode" id="theme-icon">dark_mode</span>
+</button>
+<img alt="Farmer Profile Avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A small, circular avatar portrait of a modern farmer wearing a subtle green cap, set against a bright, airy field background in a high-key, modern light-mode style. The lighting is sunny and optimistic, reflecting a dependable and nurturing agricultural professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArH3r8beiIKqI2el3agQvNcrMZ0-ps8DPfGh5gSldHBjXBdxqdZRoo4dhamxmbMelWBJ5ftaod9vb3761SMdJAK1K_28YxyTdseHKCnqsqkwYHd8OEwEzUH2ouvvkoD2hMR-qLkF5Sfza-M0K29pzGQ52g7ETdKAIbM0pHImBY7UMzddVKCeNUNaKbc5DccpBBueWdjTi9wbYqlZX4apHh5Tl33Jc1YkOv8k0Jmwdvzllh4ugoFmEn"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col relative w-full h-[calc(100vh-8rem)]">
+<!-- Interactive Map Area (Simulated) -->
+<div class="absolute inset-0 map-container w-full h-full z-0">
+<!-- Simulated Map Image Layer -->
+<div class="absolute inset-0 w-full h-full opacity-60 mix-blend-multiply dark:opacity-40 dark:mix-blend-screen" data-alt="A top-down satellite view map of lush agricultural land and rivers, stylized with a modern, high-contrast, light-mode aesthetic. The terrain features subtle topographic contours in soft earthy greens and tans, avoiding heavy realistic satellite imagery in favor of a clean, vector-like 'Digital Agrarian' style suitable for a modern app interface." data-location="Global" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDQR5P7yCwOy2EvYAw_dTMZhPLOzRlsNd5GPSBFqiN79KG2aHP3BgWVaXi7jqifBuVeAyebm2LIYQFIvCcAbgzbJOHo0942GwLbjOeMhgepjd_iy-KjqGCZf-STEGZnPJDA-92rSzl7tZyjfJnSxeadmOw0_XFkxLoUG66fs1VosVWK5TcDf9GM7QE_v7jfNlm9tGtzXI_e4SZV776LEFy50wsXeGMRibehVYXz5hcIHBiGLkKUhM-k')"></div>
+<!-- Weather Overlays (Pins) -->
+<div class="absolute top-1/4 left-1/4 weather-pin bg-surface-container-lowest dark:bg-surface-container p-2 rounded-full shadow-[0px_8px_24px_rgba(27,67,50,0.12)] border border-outline-variant flex items-center justify-center cursor-pointer hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="thunderstorm" style="font-variation-settings: 'FILL' 1;">thunderstorm</span>
+</div>
+<div class="absolute top-1/2 left-2/3 weather-pin bg-surface-container-lowest dark:bg-surface-container p-2 rounded-full shadow-[0px_8px_24px_rgba(27,67,50,0.12)] border border-outline-variant flex items-center justify-center cursor-pointer hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors" style="animation-delay: 0.5s;">
+<span class="material-symbols-outlined text-secondary dark:text-secondary-fixed" data-icon="sunny" style="font-variation-settings: 'FILL' 1;">sunny</span>
+</div>
+<div class="absolute bottom-1/3 left-1/3 weather-pin bg-surface-container-lowest dark:bg-surface-container p-2 rounded-full shadow-[0px_8px_24px_rgba(27,67,50,0.12)] border border-outline-variant flex items-center justify-center cursor-pointer hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors" style="animation-delay: 1s;">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="rainy" style="font-variation-settings: 'FILL' 1;">rainy</span>
+</div>
+<div class="absolute top-1/3 right-1/4 weather-pin bg-surface-container-lowest dark:bg-surface-container p-2 rounded-full shadow-[0px_8px_24px_rgba(27,67,50,0.12)] border border-outline-variant flex items-center justify-center cursor-pointer hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors" style="animation-delay: 1.5s;">
+<span class="material-symbols-outlined text-outline dark:text-outline-variant" data-icon="cloud" style="font-variation-settings: 'FILL' 1;">cloud</span>
+</div>
+</div>
+<!-- Foreground UI Elements -->
+<div class="relative z-10 w-full h-full flex flex-col pointer-events-none">
+<!-- Search Bar (Top) -->
+<div class="p-margin-mobile pt-lg pointer-events-auto w-full max-w-lg mx-auto">
+<div class="bg-surface-container-lowest dark:bg-surface-container rounded-full shadow-[0px_4px_12px_rgba(27,67,50,0.05)] border border-outline-variant flex items-center h-touch-target-min px-4">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-on-surface-variant mr-2" data-icon="search">search</span>
+<input class="flex-grow bg-transparent border-none focus:ring-0 text-body-md font-body-md text-on-surface dark:text-on-surface placeholder-on-surface-variant h-full py-0" placeholder="Search region or crop zone..." type="text"/>
+<button class="ml-2 w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-on-surface-variant" data-icon="tune">tune</span>
+</button>
+</div>
+</div>
+<!-- Spacer -->
+<div class="flex-grow"></div>
+<!-- Controls & Legend (Bottom) -->
+<div class="pointer-events-auto p-margin-mobile pb-sm flex flex-col gap-sm w-full max-w-lg mx-auto">
+<!-- Map Tools (FAB style) -->
+<div class="flex justify-end w-full mb-2">
+<button class="bg-surface-container-lowest dark:bg-surface-container text-primary dark:text-primary-fixed p-3 rounded-full shadow-[0px_8px_24px_rgba(27,67,50,0.12)] border border-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors active:scale-95 w-touch-target-min h-touch-target-min flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="my_location">my_location</span>
+</button>
+</div>
+<!-- Layers Toggle (Chips) -->
+<div class="flex gap-sm overflow-x-auto no-scrollbar py-1">
+<button class="flex-shrink-0 bg-primary-container text-on-primary-container dark:bg-primary-fixed dark:text-on-primary-fixed border border-primary-container dark:border-primary-fixed rounded-full px-4 h-[36px] font-label-md text-label-md flex items-center gap-1 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]" data-icon="thermostat">thermostat</span>
+                        Temperature
+                    </button>
+<button class="flex-shrink-0 bg-[#F0EAD6] dark:bg-secondary-container text-secondary dark:text-on-secondary-container border border-outline-variant rounded-full px-4 h-[36px] font-label-md text-label-md flex items-center gap-1 hover:bg-surface-container-highest dark:hover:bg-surface-container-high active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]" data-icon="water_drop">water_drop</span>
+                        Precipitation
+                    </button>
+<button class="flex-shrink-0 bg-surface-container-lowest dark:bg-surface-container text-on-surface-variant dark:text-on-surface-variant border border-outline-variant rounded-full px-4 h-[36px] font-label-md text-label-md flex items-center gap-1 hover:bg-surface-container-highest dark:hover:bg-surface-container-high active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]" data-icon="air">air</span>
+                        Wind
+                    </button>
+</div>
+<!-- Legend Card -->
+<div class="bg-surface-container-lowest dark:bg-surface-container rounded-lg shadow-[0px_4px_12px_rgba(27,67,50,0.05)] border border-outline-variant p-4 w-full">
+<h3 class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant mb-2">Current Map: <span class="text-primary dark:text-primary-fixed">Temperature Range</span></h3>
+<!-- Color Scale -->
+<div class="h-2 w-full rounded-full bg-gradient-to-r from-primary-fixed-dim via-[#F0EAD6] dark:via-secondary-container to-error-container mb-2"></div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant">
+<span class="">Cool (&lt;15°C)</span>
+<span class="">Optimal</span>
+<span class="">Hot (&gt;30°C)</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full h-20 bg-surface-container dark:bg-surface-container-lowest shadow-[0px_-4px_12px_rgba(27,67,50,0.05)] z-50 flex justify-around items-center px-4 pb-safe transition-transform">
+<!-- Dashboard (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:opacity-80 active:scale-95 transition-transform w-touch-target-min h-touch-target-min" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm text-[10px]">Dashboard</span>
+</a>
+<!-- Map (Active - Deduced intent based on page context) -->
+<!-- Note: Adding Map as a destination per prompt, mapping it as the active state for this screen -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container dark:bg-primary-fixed dark:text-on-primary-fixed rounded-xl px-4 py-1 hover:opacity-80 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="map" style="font-variation-settings: 'FILL' 1;">map</span>
+<span class="font-label-md text-label-md text-[12px]">Map</span>
+</a>
+<!-- Diagnosis (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:opacity-80 active:scale-95 transition-transform w-touch-target-min h-touch-target-min" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="psychiatry">psychiatry</span>
+<span class="font-label-sm text-label-sm text-[10px]">Diagnosis</span>
+</a>
+<!-- Profile (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:opacity-80 active:scale-95 transition-transform w-touch-target-min h-touch-target-min" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm text-[10px]">Profile</span>
+</a>
+</nav>
+</body></html>

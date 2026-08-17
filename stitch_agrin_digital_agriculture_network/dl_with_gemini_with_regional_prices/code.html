@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>DL with Gemini AI Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "surface-container": "#192026",
+                "error": "#ffb4ab",
+                "on-primary-fixed-variant": "#274e3d",
+                "primary-fixed": "#c1ecd5",
+                "surface-bright": "#333a41",
+                "secondary-fixed-dim": "#f2bb98",
+                "surface-container-high": "#282f35",
+                "on-secondary-fixed-variant": "#643e23",
+                "inverse-on-surface": "#2a3138",
+                "on-secondary-fixed": "#301401",
+                "tertiary-container": "#95d4b3",
+                "on-surface-variant": "#c1c8c2",
+                "sun-yellow": "#f9d423",
+                "on-secondary-container": "#dfaa88",
+                "surface-variant": "#2e363c",
+                "on-surface": "#dce3ec",
+                "primary-container": "#a5d0b9",
+                "on-primary": "#0e3727",
+                "inverse-surface": "#dce3ec",
+                "on-error-container": "#ffdad6",
+                "surface-container-lowest": "#080f15",
+                "on-secondary": "#49280f",
+                "secondary": "#f2bb98",
+                "on-error": "#690005",
+                "error-container": "#93000a",
+                "surface-tint": "#a5d0b9",
+                "outline-variant": "#414844",
+                "secondary-fixed": "#ffdcc7",
+                "on-background": "#dce3ec",
+                "on-primary-fixed": "#002114",
+                "background": "#0d141a",
+                "primary-fixed-dim": "#a5d0b9",
+                "secondary-container": "#643e23",
+                "primary": "#c0ecd4",
+                "on-tertiary-fixed": "#002114",
+                "inverse-primary": "#3f6654",
+                "on-tertiary-fixed-variant": "#0d5138",
+                "surface": "#0d141a",
+                "tertiary-fixed": "#b0f0ce",
+                "on-tertiary-container": "#1e5d43",
+                "tertiary-fixed-dim": "#95d4b3",
+                "surface-dim": "#0d141a",
+                "surface-container-highest": "#2e363c",
+                "tertiary": "#b0f1ce",
+                "surface-container-low": "#151c22",
+                "on-tertiary": "#003825",
+                "outline": "#8b938d",
+                "on-primary-container": "#335a48",
+                
+                "light-background": "#f6f9ff",
+                "light-surface": "#f6f9ff",
+                "light-on-background": "#151c22",
+                "light-primary": "#012d1d",
+                "light-surface-container": "#e8eef7",
+                "light-outline-variant": "#c1c8c2",
+                "light-surface-container-high": "#e2e9f1",
+                "light-surface-container-lowest": "#ffffff",
+                "light-surface-container-low": "#eef4fd",
+                "light-on-surface": "#151c22",
+                "light-on-surface-variant": "#414844"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "gutter": "16px",
+                "margin-desktop": "64px",
+                "unit": "4px",
+                "touch-target": "48px",
+                "margin-mobile": "16px"
+        },
+        "fontFamily": {
+                "body-lg": [
+                        "Inter"
+                ],
+                "body-md": [
+                        "Inter"
+                ],
+                "display-lg": [
+                        "Inter"
+                ],
+                "headline-lg-mobile": [
+                        "Inter"
+                ],
+                "headline-md": [
+                        "Inter"
+                ],
+                "headline-lg": [
+                        "Inter"
+                ],
+                "label-md": [
+                        "Inter"
+                ],
+                "label-sm": [
+                        "Inter"
+                ]
+        },
+        "fontSize": {
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "display-lg": [
+                        "44px",
+                        {
+                                "lineHeight": "52px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "28px",
+                        {
+                                "lineHeight": "36px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "letterSpacing": "0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "fontWeight": "500"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 20px); }
+        .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-background dark:text-on-background antialiased min-h-screen flex flex-col pt-safe pb-safe selection:bg-primary-container selection:text-on-primary-container transition-colors duration-200">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-light-surface dark:bg-surface shadow-sm transition-colors duration-200">
+<div class="flex justify-between items-center px-margin-mobile h-12 w-full max-w-7xl mx-auto">
+<button aria-label="Go back" class="w-12 h-12 flex items-center justify-center text-light-primary dark:text-primary active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-2xl" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-light-primary dark:text-primary truncate px-4">DL with Gemini</h1>
+<div class="flex items-center gap-2 relative">
+<button aria-label="Toggle theme" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-light-surface-container dark:hover:bg-surface-container transition-colors text-light-on-surface dark:text-on-surface" id="themeToggle">
+<span class="material-symbols-outlined dark:hidden" data-icon="dark_mode">dark_mode</span>
+<span class="material-symbols-outlined hidden dark:block" data-icon="light_mode">light_mode</span>
+</button>
+<div class="w-10 h-10 flex items-center justify-center rounded-full bg-light-surface-container dark:bg-surface-container overflow-hidden border border-light-outline-variant dark:border-outline-variant shadow-sm shrink-0">
+<img alt="Farmer Profile Avatar" class="w-full h-full object-cover" data-alt="A small circular avatar of a modern farmer wearing a casual work jacket. Bright, natural lighting typical of outdoor agricultural settings. Friendly and approachable expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDFdpJltWoir39Qd1naFviFJbnXyv5B56JWwQnXxUeubkjUXNDcLHd67gmTq75IfJQUh6vPk09sWFopuKyoBjF-ZUQvOSJ9VWLGrHrKY63X3DUhyZLKXbWrT8FDWSl4MVDErEBkRpk7qEOKi1AY3tZ6UK4WqhBAbcmbFwW7WImG95xstaS9ab4-J4RBVC2UUTg2JXJiqfW4u05dWB8rLaTlh0jBSK8ll9gVrQEN7tHx2HE5Xz14UpW"/>
+</div>
+<button aria-label="More options" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-light-surface-container dark:hover:bg-surface-container transition-colors text-light-on-surface dark:text-on-surface" id="menuToggle">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+<!-- Dropdown Menu -->
+<div class="hidden absolute right-0 top-14 mt-1 w-56 bg-light-surface-container-lowest dark:bg-surface-container-lowest border border-light-outline-variant dark:border-outline-variant rounded-xl shadow-lg py-2 z-50 flex flex-col gap-1 transition-opacity duration-200" id="dropdownMenu">
+<a class="flex items-center gap-3 px-4 py-2 text-sm text-light-on-surface dark:text-on-surface hover:bg-light-surface-container dark:hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="trending_up">trending_up</span>
+        Crop Prices
+    </a><div class="px-4 py-2 flex flex-col gap-2">
+<label class="font-label-sm text-xs text-light-on-surface-variant dark:text-on-surface-variant uppercase tracking-wider" for="region-select">Select Region</label>
+<select class="w-full bg-light-surface-container dark:bg-surface-container border border-light-outline-variant dark:border-outline-variant rounded-lg text-xs py-1 px-2 focus:ring-1 focus:ring-primary transition-colors" id="region-select">
+<option value="punjab">Punjab</option>
+<option value="haryana">Haryana</option>
+<option value="up">Uttar Pradesh</option>
+<option value="maharashtra">Maharashtra</option>
+</select>
+</div>
+<hr class="border-light-outline-variant/30 dark:border-outline-variant/30 my-1"/><div class="px-4 py-2 font-label-sm text-light-on-surface-variant dark:text-on-surface-variant uppercase tracking-wider text-xs">Shop Supplies</div>
+<a class="flex items-center gap-3 px-4 py-2 text-sm text-light-on-surface dark:text-on-surface hover:bg-light-surface-container dark:hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="shopping_cart">shopping_cart</span>
+        Flipkart
+    </a>
+<a class="flex items-center gap-3 px-4 py-2 text-sm text-light-on-surface dark:text-on-surface hover:bg-light-surface-container dark:hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="storefront">storefront</span>
+        Amazon
+    </a>
+<hr class="border-light-outline-variant/30 dark:border-outline-variant/30 my-1"/>
+<a class="flex items-center gap-3 px-4 py-2 text-sm text-light-on-surface dark:text-on-surface hover:bg-light-surface-container dark:hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="login">login</span>
+        Login
+    </a>
+<a class="flex items-center gap-3 px-4 py-2 text-sm text-error dark:text-error hover:bg-light-surface-container dark:hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="logout">logout</span>
+        Logout
+    </a>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area (Chat Canvas) -->
+<main class="flex-grow flex flex-col pt-16 pb-32 px-margin-mobile md:px-margin-desktop w-full max-w-3xl mx-auto space-y-6 overflow-y-auto">
+<!-- Gemini Greeting Bubble -->
+<div class="flex items-end gap-3 self-start max-w-[85%] mt-6 animate-fade-in-up">
+<div class="w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-surface-container-high flex items-center justify-center shrink-0 border border-light-outline-variant dark:border-outline-variant shadow-sm transition-colors duration-200">
+<span class="material-symbols-outlined text-light-primary dark:text-primary text-xl" data-icon="temp_preferences_custom">temp_preferences_custom</span>
+</div>
+<div class="bg-light-surface-container dark:bg-surface-container px-4 py-3 rounded-2xl rounded-bl-sm shadow-sm border border-light-outline-variant dark:border-outline-variant transition-colors duration-200">
+<p class="font-body-md text-body-md text-light-on-surface dark:text-on-surface">Hello Peter! I'm Gemini, your AI agricultural assistant. How can I help you improve your farm today?</p>
+</div>
+</div>
+<!-- Suggestion Chips Grid -->
+<div class="w-full space-y-3 pt-4">
+<h2 class="font-label-sm text-label-sm text-light-on-surface-variant dark:text-on-surface-variant uppercase tracking-wider pl-2">Suggested Actions</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<button class="flex items-center gap-3 p-4 bg-light-surface-container-lowest dark:bg-surface-container-lowest border border-light-outline-variant dark:border-outline-variant rounded-xl text-left hover:bg-light-surface-container-low dark:hover:bg-surface-container-low active:scale-[0.98] transition-all shadow-sm group">
+<div class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-surface-container flex items-center justify-center text-tertiary group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="science">science</span>
+</div>
+<span class="font-label-md text-label-md text-light-on-surface dark:text-on-surface">Analyze my soil report</span>
+</button>
+<button class="flex items-center gap-3 p-4 bg-light-surface-container-lowest dark:bg-surface-container-lowest border border-light-outline-variant dark:border-outline-variant rounded-xl text-left hover:bg-light-surface-container-low dark:hover:bg-surface-container-low active:scale-[0.98] transition-all shadow-sm group">
+<div class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-surface-container flex items-center justify-center text-tertiary group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="water_drop">water_drop</span>
+</div>
+<span class="font-label-md text-label-md text-light-on-surface dark:text-on-surface">Optimize irrigation schedule</span>
+</button>
+<button class="flex items-center gap-3 p-4 bg-light-surface-container-lowest dark:bg-surface-container-lowest border border-light-outline-variant dark:border-outline-variant rounded-xl text-left hover:bg-light-surface-container-low dark:hover:bg-surface-container-low active:scale-[0.98] transition-all shadow-sm group">
+<div class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-surface-container flex items-center justify-center text-tertiary group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+</div>
+<span class="font-label-md text-label-md text-light-on-surface dark:text-on-surface">Predict harvest yield</span>
+</button>
+<button class="flex items-center gap-3 p-4 bg-light-surface-container-lowest dark:bg-surface-container-lowest border border-light-outline-variant dark:border-outline-variant rounded-xl text-left hover:bg-light-surface-container-low dark:hover:bg-surface-container-low active:scale-[0.98] transition-all shadow-sm group">
+<div class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-surface-container flex items-center justify-center text-tertiary group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="pest_control">pest_control</span>
+</div>
+<span class="font-label-md text-label-md text-light-on-surface dark:text-on-surface">Organic pest control</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Chat Input Area (Fixed above BottomNav) -->
+<div class="fixed bottom-[80px] left-0 w-full bg-light-background dark:bg-background border-t border-light-outline-variant/30 dark:border-outline-variant/30 px-margin-mobile py-4 z-40 transition-colors duration-200">
+<div class="max-w-3xl mx-auto flex items-end gap-2 bg-light-surface-container-lowest dark:bg-surface-container-lowest border border-light-outline-variant dark:border-outline-variant rounded-2xl p-2 shadow-sm focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all duration-200">
+<button aria-label="Use voice input" class="w-12 h-12 flex items-center justify-center text-light-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary active:scale-95 transition-all shrink-0 rounded-full">
+<span class="material-symbols-outlined" data-icon="mic">mic</span>
+</button>
+<textarea aria-label="Chat input" class="flex-grow bg-transparent border-none focus:ring-0 resize-none font-body-md text-body-md text-light-on-surface dark:text-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-on-surface-variant/60 py-3 max-h-32 min-h-[48px]" placeholder="Ask Gemini about your farm..." rows="1"></textarea>
+<button aria-label="Send message" class="w-12 h-12 flex items-center justify-center bg-light-primary dark:bg-primary text-on-primary rounded-xl hover:opacity-90 active:scale-95 transition-all shrink-0 shadow-sm">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe bg-light-surface-container dark:bg-surface-container h-20 shadow-[0px_-4px_12px_rgba(27,67,50,0.05)] md:hidden transition-colors duration-200">
+<button class="flex flex-col items-center justify-center text-light-on-surface-variant dark:text-on-surface-variant hover:opacity-80 active:scale-95 transition-transform w-[72px] h-[56px] group">
+<div class="w-16 h-8 flex items-center justify-center rounded-xl mb-1 group-hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-2xl" data-icon="dashboard">dashboard</span>
+</div>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-light-on-surface-variant dark:text-on-surface-variant hover:opacity-80 active:scale-95 transition-transform w-[72px] h-[56px] group">
+<div class="w-16 h-8 flex items-center justify-center rounded-xl mb-1 group-hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-2xl" data-icon="psychiatry">psychiatry</span>
+</div>
+<span class="font-label-sm text-label-sm">Diagnosis</span>
+</button>
+<button class="flex flex-col items-center justify-center text-light-on-surface-variant dark:text-on-surface-variant hover:opacity-80 active:scale-95 transition-transform w-[72px] h-[56px] group">
+<div class="w-16 h-8 flex items-center justify-center rounded-xl mb-1 group-hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-2xl" data-icon="person">person</span>
+</div>
+<span class="font-label-sm text-label-sm">Profile</span>
+</button>
+</nav>
+<!-- Desktop SideNav (Hidden on Mobile) -->
+<aside class="hidden md:flex flex-col w-64 fixed left-0 top-12 h-[calc(100vh-48px)] bg-light-surface-container dark:bg-surface-container border-r border-light-outline-variant/20 dark:border-outline-variant/20 py-6 px-4 z-40 transition-colors duration-200">
+<div class="space-y-2 flex-grow">
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-light-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-light-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="psychiatry">psychiatry</span>
+<span class="font-label-md text-label-md">Diagnosis</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-light-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</div>
+</aside>
+<style>
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.4s ease-out forwards;
+        }
+    </style>
+<script>
+        // Auto-resize textarea
+        const textarea = document.querySelector('textarea');
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+
+        // Theme toggle logic
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            html.classList.toggle('light');
+        });
+
+        // Menu toggle logic
+        const menuToggle = document.getElementById('menuToggle');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+        
+        if (menuToggle && dropdownMenu) {
+            menuToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                dropdownMenu.classList.toggle('hidden');
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!dropdownMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+                    dropdownMenu.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+</body></html>

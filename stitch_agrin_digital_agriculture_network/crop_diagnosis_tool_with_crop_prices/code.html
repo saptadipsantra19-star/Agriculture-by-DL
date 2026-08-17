@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriN - Crop Diagnosis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "surface-container": "#192026",
+                "error": "#ffb4ab",
+                "on-primary-fixed-variant": "#274e3d",
+                "primary-fixed": "#c1ecd5",
+                "surface-bright": "#333a41",
+                "secondary-fixed-dim": "#f2bb98",
+                "surface-container-high": "#282f35",
+                "on-secondary-fixed-variant": "#643e23",
+                "inverse-on-surface": "#2a3138",
+                "on-secondary-fixed": "#301401",
+                "tertiary-container": "#95d4b3",
+                "on-surface-variant": "#c1c8c2",
+                "sun-yellow": "#f9d423",
+                "on-secondary-container": "#dfaa88",
+                "surface-variant": "#2e363c",
+                "on-surface": "#dce3ec",
+                "primary-container": "#a5d0b9",
+                "on-primary": "#0e3727",
+                "inverse-surface": "#dce3ec",
+                "on-error-container": "#ffdad6",
+                "surface-container-lowest": "#080f15",
+                "on-secondary": "#49280f",
+                "secondary": "#f2bb98",
+                "on-error": "#690005",
+                "error-container": "#93000a",
+                "surface-tint": "#a5d0b9",
+                "outline-variant": "#414844",
+                "secondary-fixed": "#ffdcc7",
+                "on-background": "#dce3ec",
+                "on-primary-fixed": "#002114",
+                "background": "#0d141a",
+                "primary-fixed-dim": "#a5d0b9",
+                "secondary-container": "#643e23",
+                "primary": "#c0ecd4",
+                "on-tertiary-fixed": "#002114",
+                "inverse-primary": "#3f6654",
+                "on-tertiary-fixed-variant": "#0d5138",
+                "surface": "#0d141a",
+                "tertiary-fixed": "#b0f0ce",
+                "on-tertiary-container": "#1e5d43",
+                "tertiary-fixed-dim": "#95d4b3",
+                "surface-dim": "#0d141a",
+                "surface-container-highest": "#2e363c",
+                "tertiary": "#b0f1ce",
+                "surface-container-low": "#151c22",
+                "on-tertiary": "#003825",
+                "outline": "#8b938d",
+                "on-primary-container": "#335a48"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "gutter": "16px",
+                "margin-desktop": "64px",
+                "unit": "4px",
+                "touch-target": "48px",
+                "margin-mobile": "16px"
+        },
+        "fontFamily": {
+                "body-lg": [
+                        "Inter"
+                ],
+                "body-md": [
+                        "Inter"
+                ],
+                "display-lg": [
+                        "Inter"
+                ],
+                "headline-lg-mobile": [
+                        "Inter"
+                ],
+                "headline-md": [
+                        "Inter"
+                ],
+                "headline-lg": [
+                        "Inter"
+                ],
+                "label-md": [
+                        "Inter"
+                ],
+                "label-sm": [
+                        "Inter"
+                ]
+        },
+        "fontSize": {
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "display-lg": [
+                        "44px",
+                        {
+                                "lineHeight": "52px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "28px",
+                        {
+                                "lineHeight": "36px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "letterSpacing": "0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "fontWeight": "500"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        /* Base styles handled by Tailwind via theme config, removing manual background */
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col pt-12 pb-24 md:pb-12 font-body-md transition-colors duration-200">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-surface shadow-sm z-50 h-12 px-margin-mobile flex justify-between items-center transition-colors duration-200">
+<div class="flex items-center gap-2">
+<button class="w-touch-target h-touch-target flex items-center justify-center text-primary hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<span class="font-headline-md text-headline-md font-bold text-primary">Agriculture By DL</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors focus:outline-none" id="theme-toggle">
+<span class="material-symbols-outlined dark:hidden" data-icon="dark_mode">dark_mode</span>
+<span class="material-symbols-outlined hidden dark:block" data-icon="light_mode">light_mode</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant flex items-center justify-center">
+<img alt="Farmer Profile Avatar" class="w-full h-full object-cover" data-alt="A portrait photograph of a modern smallholder farmer, wearing a straw hat and practical outdoor clothing. The lighting is bright and natural, reflecting an early morning in the fields. The aesthetic is clean, professional, and approachable, perfectly fitting a Digital Agrarian app interface avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjWURu5GNJE_F5q073WdeIX8djfV4XAS5pKMeI-xPjtQlgRDRolUWbiwPZ00bD37uUbrp67-FZBPWM88heZKM1OTReLxT6L1QbeJgUT5dzQ0EeaniH69MwHn-E8rgBdIsn-asLMNR1F7pKhXENX3TJeyKAwNKLq7rGXv4JZkUwttAoZlQmHj0aWPeKmPX1RzhD_7E-r6zF-Cfb0oVRUGcUTG-8aZB8HVjvZVerRBHi9iWEPWAVjpv1"/>
+</div>
+<div class="relative" x-data="{ open: false }">
+<button @click="open = !open" @click.away="open = false" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors focus:outline-none">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+<div class="absolute right-0 mt-2 w-48 bg-surface-container rounded-lg shadow-lg border border-outline-variant overflow-hidden z-50" x-cloak="" x-show="open">
+<div class="py-1">
+<a class="block px-4 py-2 font-body-md text-on-surface hover:bg-surface-container-high hover:text-primary transition-colors flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+                Crop Prices
+            </a>
+<div class="border-t border-outline-variant my-1"></div><div class="px-4 py-2 font-label-sm text-on-surface-variant uppercase tracking-wider">Shop Supplies</div>
+<a class="block px-4 py-2 font-body-md text-on-surface hover:bg-surface-container-high hover:text-primary transition-colors flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[18px]">shopping_cart</span>
+                Flipkart
+            </a>
+<a class="block px-4 py-2 font-body-md text-on-surface hover:bg-surface-container-high hover:text-primary transition-colors flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[18px]">store</span>
+                Amazon
+            </a>
+<div class="border-t border-outline-variant my-1"></div>
+<a class="block px-4 py-2 font-body-md text-on-surface hover:bg-surface-container-high hover:text-primary transition-colors flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[18px]">login</span>
+                Login
+            </a>
+<a class="block px-4 py-2 font-body-md text-on-surface hover:bg-surface-container-high hover:text-error transition-colors flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+                Logout
+            </a>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-4 md:py-6 grid grid-cols-4 md:grid-cols-12 gap-gutter">
+<!-- Center Column for Focus -->
+<div class="col-span-4 md:col-start-4 md:col-span-6 flex flex-col gap-6">
+<!-- Instructions -->
+<div class="flex flex-col gap-1">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">Identify Crop Issues</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Upload a clear photo of the affected plant leaf to receive an instant AI diagnosis and treatment recommendations.</p>
+</div>
+<!-- Upload Zone -->
+<div class="w-full bg-surface border-2 border-dashed border-outline-variant rounded-lg p-6 flex flex-col items-center justify-center gap-4 cursor-pointer hover:border-primary hover:bg-surface-container transition-colors group h-64 shadow-[0px_4px_12px_rgba(27,67,50,0.05)] dark:shadow-none">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-[32px] text-outline group-hover:text-on-primary-container" data-icon="photo_camera" data-weight="fill" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+</div>
+<div class="text-center">
+<span class="block font-label-md text-label-md text-on-surface mb-1">Upload or Take Photo of Infected Leaf</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Supports JPG, PNG up to 10MB</span>
+</div>
+<button class="mt-2 px-4 py-2 rounded-full border border-outline text-on-surface font-label-sm text-label-sm group-hover:border-primary group-hover:text-primary transition-colors">Browse Files</button>
+</div>
+<!-- Crop Selection Form -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface" for="crop-type">Crop Type</label>
+<div class="relative">
+<select class="w-full min-h-[48px] bg-surface border border-outline-variant text-on-surface font-body-md text-body-md rounded-DEFAULT px-4 py-2 appearance-none focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary" id="crop-type">
+<option disabled="" selected="" value="">Select affected crop...</option>
+<option value="tomato">Tomato</option>
+<option value="rice">Rice</option>
+<option value="maize">Maize</option>
+<option value="wheat">Wheat</option>
+<option value="potato">Potato</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Diagnosis Result Placeholder -->
+<div class="bg-surface border border-outline-variant rounded-lg p-4 shadow-[0px_4px_12px_rgba(27,67,50,0.05)] dark:shadow-none opacity-60">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-outline" data-icon="biotech">biotech</span>
+</div>
+<div>
+<span class="block font-label-md text-label-md text-on-surface">Awaiting Image</span>
+<span class="block font-body-md text-body-md text-on-surface-variant">Analysis will appear here</span>
+</div>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-surface-container w-0"></div>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full min-h-touch-target bg-primary text-on-primary font-label-md text-label-md rounded-lg flex items-center justify-center gap-2 shadow-[0px_4px_12px_rgba(27,67,50,0.05)] dark:shadow-none hover:bg-surface-tint active:shadow-inner active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled="">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+                Diagnose Disease
+            </button>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe bg-surface-container shadow-[0px_-4px_12px_rgba(27,67,50,0.05)] dark:shadow-none h-20 md:hidden"><button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 active:scale-95 transition-transform w-touch-target h-touch-target">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</button>
+<!-- Active Tab -->
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1 hover:opacity-80 active:scale-95 transition-transform min-w-[64px]">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="psychiatry" data-weight="fill" style="font-variation-settings: 'FILL' 1;">psychiatry</span>
+<span class="font-label-sm text-label-sm">Diagnosis</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 active:scale-95 transition-transform w-touch-target h-touch-target">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="warning_amber">warning_amber</span>
+<span class="font-label-sm text-label-sm">Problems</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 active:scale-95 transition-transform w-touch-target h-touch-target">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="public">public</span>
+<span class="font-label-sm text-label-sm">Map</span>
+</button><button class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 active:scale-95 transition-transform w-touch-target h-touch-target">
+<span class="material-symbols-outlined text-2xl mb-1" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</button></nav>
+<script>
+        // Simple script to enable button when selection changes (mock functionality)
+        const cropSelect = document.getElementById('crop-type');
+        const diagnoseBtn = document.querySelector('button:disabled');
+        
+        cropSelect.addEventListener('change', () => {
+            if(cropSelect.value !== "") {
+                // In a real app, we'd also check for file upload
+                diagnoseBtn.removeAttribute('disabled');
+            }
+        });
+
+        // Theme toggle functionality
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                htmlElement.classList.add('light');
+            } else {
+                htmlElement.classList.add('dark');
+                htmlElement.classList.remove('light');
+            }
+        });
+    </script>
+</body></html>
